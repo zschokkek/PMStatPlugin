@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"
+     viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Prediction Market Underlying</title>
+  <desc id="desc">The statistics 73 and plus 4.2 on a dark background.</desc>
+  <rect width="128" height="128" rx="26" fill="#101413"/>
+  <text x="64" y="69" fill="#e9fff6" font-family="Arial, sans-serif"
+        font-size="61" font-weight="700" letter-spacing="-4"
+        text-anchor="middle">73</text>
+  <text x="64" y="100" fill="#48e0a4" font-family="Arial, sans-serif"
+        font-size="24" font-weight="700" letter-spacing="1"
+        text-anchor="middle">+4.2</text>
+</svg>

@@ -1,4 +1,4 @@
-# Underlying for Kalshi — MLB POC
+# Prediction Market Underlying — MLB POC
 
 A zero-build Chrome/Edge Manifest V3 extension that adds the real MLB
 underlying directly to supported Kalshi markets. The value is deliberately
@@ -134,16 +134,27 @@ key. Cross-origin requests are restricted to:
 The information is contextual data, not a model, fair-value estimate, or
 trading recommendation.
 
+See the full [privacy policy](PRIVACY.md). This project is available under the
+[MIT License](LICENSE).
+
 ## Install locally
 
 1. Open `chrome://extensions` or `edge://extensions`.
 2. Turn on **Developer mode**.
 3. Choose **Load unpacked**.
-4. Select the `kalshi-underlying-poc` directory.
+4. Select the extension project directory.
 5. Open or refresh a supported Kalshi MLB market.
 
 After replacing an earlier version, use the extension page's **Reload** button
 before refreshing Kalshi.
+
+## Release package
+
+The Chrome release ZIP contains `manifest.json` at its root alongside `src/`
+and `icons/`. It intentionally excludes development-only tests, demos, Git
+metadata, and formatting configuration. A release ZIP can be installed for
+testing by extracting it and selecting the extracted folder with **Load
+unpacked**.
 
 ## Test
 

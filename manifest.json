@@ -1,8 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Underlying for Kalshi",
-  "version": "0.3.3",
+  "name": "Prediction Market Underlying",
+  "version": "0.3.4",
   "description": "Adds compact live MLB scores, records, race context, and player stats inline on Kalshi.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": [],
   "host_permissions": [
     "https://statsapi.mlb.com/*",
