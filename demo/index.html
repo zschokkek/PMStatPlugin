@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Underlying for Kalshi — DOM harness</title>
+  <link rel="stylesheet" href="/src/styles.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { background: #eef0ed; color: #151a17; font: 14px/1.4 Inter, system-ui, sans-serif; margin: 0; min-height: 100vh; }
+    nav { align-items: center; background: #fff; border-bottom: 1px solid #dfe3df; display: flex; font-weight: 800; gap: 28px; height: 58px; padding: 0 32px; }
+    nav span { color: #0a9d5b; }
+    main { margin: 0 auto; max-width: 1080px; padding: 42px 28px 180px; }
+    .eyebrow { color: #707870; font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+    h1 { font-size: 31px; margin: 6px 0 28px; }
+    .outcomes { background: white; border: 1px solid #dfe3df; border-radius: 13px; margin: 0 0 28px; padding: 10px 16px; }
+    .outcome { align-items: center; border-bottom: 1px solid #e7eae7; display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr) auto auto; min-height: 52px; }
+    .outcome:last-child { border-bottom: 0; }
+    .outcome > span:first-child { align-items: center; display: flex; font-weight: 650; }
+    .identity { display: flex; flex-direction: column; font-weight: 650; }
+    .identity .team { color: #788078; font-size: 10px; font-weight: 450; }
+    .outcome .chance { font-size: 18px; font-weight: 800; }
+    .prices { display: flex; gap: 5px; }
+    .prices button { background: transparent; border: 1px solid #cfd6d1; border-radius: 999px; min-width: 78px; padding: 5px 10px; }
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    [data-testid="market-tile"] { background: white; border: 1px solid #dfe3df; border-radius: 13px; min-height: 242px; padding: 15px; }
+    [data-testid="market-tile"] > div { display: flex; flex-direction: column; gap: 13px; height: 100%; }
+    a { color: inherit; text-decoration: none; }
+    h2 { font-size: 15px; line-height: 1.25; margin: 0; }
+    .choice { align-items: center; display: grid; gap: 3px 8px; grid-template-columns: 1fr auto auto; }
+    .choice strong { font-size: 13px; }
+    .bar { background: #e8ece9; border-radius: 2px; grid-column: 1 / -1; height: 3px; overflow: hidden; }
+    .bar div { background: #19a963; height: 100%; width: var(--p); }
+    .volume { color: #788078; font-size: 10px; margin-top: auto; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <output id="mock-message-count" hidden>0</output>
+  <nav><span>KALSHI</span> MARKETS <b>SPORTS</b></nav>
+  <main>
+    <div class="eyebrow">PRO BASEBALL · DIVISIONS</div>
+    <h1>AL West Division Winner?</h1>
+    <section class="outcomes" aria-label="Market outcomes">
+      <div class="outcome"><span>Houston</span><span class="chance">60%</span><div class="prices"><button data-testid="price-pill">Yes 58¢</button><button data-testid="price-pill">No 43¢</button></div></div>
+      <div class="outcome"><span>Texas</span><span class="chance">33%</span><div class="prices"><button data-testid="price-pill">Yes 33¢</button><button data-testid="price-pill">No 68¢</button></div></div>
+      <div class="outcome"><span>Seattle</span><span class="chance">12%</span><div class="prices"><button data-testid="price-pill">Yes 15¢</button><button data-testid="price-pill">No 88¢</button></div></div>
+    </section>
+    <div class="grid">
+      <article data-testid="market-tile">
+        <div>
+          <a href="/markets/kxmlbalwest/american-league-west-winner/kxmlbalwest-26"><h2>AL West Division Winner</h2></a>
+          <div class="choice"><span>Houston</span><strong>60%</strong><div class="bar"><div role="progressbar" style="--p:60%"></div></div></div>
+          <div class="choice"><span>Texas</span><strong>33%</strong><div class="bar"><div role="progressbar" style="--p:33%"></div></div></div>
+          <div class="volume">$1,580,927 vol · 5 markets</div>
+        </div>
+      </article>
+      <article data-testid="market-tile">
+        <div>
+          <a href="/markets/kxmlbseasonhr/pro-baseball-season-home-runs/kxmlbseasonhr-26c50"><h2>Pro Baseball: 50+ Home Run Season</h2></a>
+          <div class="choice"><span>Kyle Schwarber</span><strong>31%</strong><div class="bar"><div role="progressbar" style="--p:31%"></div></div></div>
+          <div class="choice"><span>Yordan Alvarez</span><strong>43%</strong><div class="bar"><div role="progressbar" style="--p:43%"></div></div></div>
+          <div class="volume">$45,585 vol · 21 markets</div>
+        </div>
+      </article>
+      <article data-testid="market-tile">
+        <div>
+          <a href="/markets/kxmlbteamstat/pro-baseball-team-stat/kxmlbteamstat-26mosthr"><h2>Pro Baseball: Most Home Runs</h2></a>
+          <div class="choice"><span>New York Y</span><strong>48%</strong><div class="bar"><div role="progressbar" style="--p:48%"></div></div></div>
+          <div class="choice"><span>Washington</span><strong>32%</strong><div class="bar"><div role="progressbar" style="--p:32%"></div></div></div>
+          <div class="volume">$28,058 vol · 30 markets</div>
+        </div>
+      </article>
+      <article data-testid="market-tile">
+        <div>
+          <a href="/markets/kxmlbwins-lad/pro-baseball-wins-los-angeles-d/kxmlbwins-lad-26"><h2>Los Angeles D pro baseball wins this season?</h2></a>
+          <div class="choice"><span>100+ wins</span><strong>40%</strong><div class="bar"><div role="progressbar" style="--p:40%"></div></div></div>
+          <div class="choice"><span>95+ wins</span><strong>97%</strong><div class="bar"><div role="progressbar" style="--p:97%"></div></div></div>
+          <div class="volume">$202,820 vol · 7 markets</div>
+        </div>
+      </article>
+    </div>
+  </main>
+  <script>
+    const demoMarket = new URLSearchParams(location.search).get("market");
+    const leaderDemo = {
+      hrleader: {
+        title: "Pro Baseball Home Runs Leader?",
+        path: "/markets/kxleadermlbhr/mlb-home-runs-leader/kxleadermlbhr-26",
+      },
+      stealsleader: {
+        title: "Pro Baseball Steals Leader?",
+        path: "/markets/kxleadermlbsteals/mlb-steals-leader/kxleadermlbsteals-26",
+      },
+      doublesleader: {
+        title: "Pro Baseball Doubles Leader?",
+        path: "/markets/kxleadermlbdoubles/mlb-doubles-leader/kxleadermlbdoubles-26",
+      },
+      warleader: {
+        title: "Pro Baseball WAR Leader?",
+        path: "/markets/kxleadermlbwar/mlb-war-leader/kxleadermlbwar-26",
+      },
+      eraleader: {
+        title: "Pro Baseball ERA Leader?",
+        path: "/markets/kxleadermlbera/mlb-era-leader/kxleadermlbera-26",
+        outcomes: `
+          <div class="outcome"><div class="identity"><span>Tarik Skubal</span><span class="team">Detroit</span></div><span class="chance">45%</span><div class="prices"><button data-testid="price-pill">Yes 45¢</button><button data-testid="price-pill">No 56¢</button></div></div>
+          <div class="outcome"><div class="identity"><span>Garrett Crochet</span><span class="team">Boston</span></div><span class="chance">32%</span><div class="prices"><button data-testid="price-pill">Yes 32¢</button><button data-testid="price-pill">No 69¢</button></div></div>
+        `,
+      },
+      cyyoung: {
+        title: "AL Cy Young Winner?",
+        path: "/markets/kxmlbalcy/pro-baseball-american-league-cy-young/kxmlbalcy-26",
+        outcomes: `
+          <div class="outcome"><div class="identity"><span>Tarik Skubal</span><span class="team">Detroit</span></div><span class="chance">45%</span><div class="prices"><button data-testid="price-pill">Yes 45¢</button><button data-testid="price-pill">No 56¢</button></div></div>
+          <div class="outcome"><div class="identity"><span>Garrett Crochet</span><span class="team">Boston</span></div><span class="chance">32%</span><div class="prices"><button data-testid="price-pill">Yes 32¢</button><button data-testid="price-pill">No 69¢</button></div></div>
+        `,
+      },
+      mvp: {
+        title: "NL MVP Winner?",
+        path: "/markets/kxmlbnlmvp/pro-baseball-national-league-mvp/kxmlbnlmvp-26",
+      },
+      goldglove: {
+        title: "Gold Glove: NL Center Field",
+        path: "/markets/kxmlbgg/pro-baseball-gold-glove/kxmlbgg-26nlcf",
+      },
+      triplecrown: {
+        title: "Pro Baseball Triple Crown",
+        path: "/markets/kxmlbtriplecrown/pro-baseball-triple-crown/kxmlbtriplecrown-26",
+      },
+      game: {
+        title: "Pittsburgh vs Miami",
+        path: "/markets/kxmlbgame/professional-baseball-game/kxmlbgame-26aug131310pitmia",
+        outcomes: `
+          <div class="outcome"><span>Pittsburgh</span><span class="chance">44%</span><div class="prices"><button data-testid="price-pill">Yes 44¢</button><button data-testid="price-pill">No 57¢</button></div></div>
+          <div class="outcome"><span>Miami</span><span class="chance">57%</span><div class="prices"><button data-testid="price-pill">Yes 57¢</button><button data-testid="price-pill">No 44¢</button></div></div>
+        `,
+      },
+      gameprop: {
+        title: "Pittsburgh vs Miami: Total Bases",
+        path: "/markets/kxmlbtb/pro-baseball-total-bases/kxmlbtb-26aug131310pitmia",
+        outcomes: `
+          <div class="outcome"><span>Bryan Reynolds: 2+</span><span class="chance">44%</span><div class="prices"><button data-testid="price-pill">Yes 44¢</button><button data-testid="price-pill">No 57¢</button></div></div>
+          <div class="outcome"><span>Agustín Ramírez: 3+</span><span class="chance">27%</span><div class="prices"><button data-testid="price-pill">Yes 27¢</button><button data-testid="price-pill">No 74¢</button></div></div>
+        `,
+      },
+      extra: {
+        title: "Pittsburgh vs Miami: Extra Innings",
+        path: "/markets/kxmlbextras/mlb-extra-innings/kxmlbextras-26aug131310pitmia",
+        outcomes: `
+          <div class="outcome"><span>Yes</span><span class="chance">23%</span><div class="prices"><button>Yes 23¢</button><button>No 78¢</button></div></div>
+        `,
+      },
+      milestone: {
+        title: "Pro Baseball: 40/40 Season",
+        path: "/markets/kxmlbstatcount/pro-baseball-season-stat/kxmlbstatcount-264040",
+        outcomes: `
+          <div class="outcome"><span>Yes</span><span class="chance">23%</span><div class="prices"><button>Yes 23¢</button><button>No 78¢</button></div></div>
+        `,
+      },
+      streak: {
+        title: "Longest Winning Streak",
+        path: "/markets/kxmlbwstreak/longest-winning-streak/kxmlbwstreak-26",
+        outcomes: `
+          <div class="outcome"><span>Houston</span><span class="chance">44%</span><div class="prices"><button data-testid="price-pill">Yes 44¢</button><button data-testid="price-pill">No 57¢</button></div></div>
+          <div class="outcome"><span>Texas</span><span class="chance">27%</span><div class="prices"><button data-testid="price-pill">Yes 27¢</button><button data-testid="price-pill">No 74¢</button></div></div>
+        `,
+      },
+    }[demoMarket];
+    if (leaderDemo) {
+      document.querySelector(".eyebrow").textContent = "PRO BASEBALL · LEAGUE LEADER";
+      document.querySelector("h1").textContent = leaderDemo.title;
+      document.querySelector(".outcomes").innerHTML = leaderDemo.outcomes || `
+        <div class="outcome"><div class="identity"><span>Kyle Schwarber</span><span class="team">Philadelphia</span></div><span class="chance">35%</span><div class="prices"><button data-testid="price-pill">Yes 40¢</button><button data-testid="price-pill">No 66¢</button></div></div>
+        <div class="outcome"><div class="identity"><span>Junior Caminero</span><span class="team">Tampa Bay</span></div><span class="chance">26%</span><div class="prices"><button data-testid="price-pill">Yes 26¢</button><button data-testid="price-pill">No 79¢</button></div></div>
+        <div class="outcome"><div class="identity"><span>Yordan Alvarez</span><span class="team">Houston</span></div><span class="chance">21%</span><div class="prices"><button data-testid="price-pill">Yes 24¢</button><button data-testid="price-pill">No 80¢</button></div></div>
+      `;
+      history.replaceState(null, "", leaderDemo.path);
+    } else if (demoMarket === "wildcard") {
+      document.querySelector(".eyebrow").textContent = "PRO BASEBALL · FUTURES";
+      document.querySelector("h1").textContent = "Pro Baseball Playoff Qualifiers?";
+      history.replaceState(null, "", "/markets/kxmlbplayoffs/pro-baseball-playoff-qualifiers/kxmlbplayoffs-26");
+    } else if (demoMarket === "listing") {
+      history.replaceState(null, "", "/category/sports/baseball/pro-baseball/season-stats");
+    } else {
+      history.replaceState(null, "", "/markets/kxmlbalwest/american-league-west-winner/kxmlbalwest-26");
+    }
+    const standings = {
+      records: [{ division: { id: 200 }, lastUpdated: "2026-08-13T14:00:00Z", teamRecords: [
+        { team: { name: "Houston Astros" }, wins: 68, losses: 52, divisionRank: "1", leagueRank: "3", sportRank: "5", divisionGamesBack: "-", wildCardGamesBack: "-", streak: { streakCode: "W4" } },
+        { team: { name: "Texas Rangers" }, wins: 61, losses: 59, divisionRank: "2", leagueRank: "7", sportRank: "13", divisionGamesBack: "7.0", wildCardGamesBack: "+2.0", wildCardRank: "1", streak: { streakCode: "L1" } },
+        { team: { name: "Seattle Mariners" }, wins: 59, losses: 61, divisionRank: "3", leagueRank: "9", sportRank: "17", divisionGamesBack: "9.0", wildCardGamesBack: "1.5", wildCardRank: "4", streak: { streakCode: "W1" } }
+      ] }, { division: { id: 203 }, lastUpdated: "2026-08-13T14:00:00Z", teamRecords: [
+        { team: { name: "Dodgers" }, wins: 73, losses: 48, divisionRank: "1", leagueRank: "1", sportRank: "2", divisionGamesBack: "-", wildCardGamesBack: "-", streak: { streakCode: "W2" } }
+      ] }]
+    };
+    const hitting = { stats: [{ splits: [
+      { player: { fullName: "Yordan Alvarez" }, team: { name: "Houston Astros" }, stat: { homeRuns: 35, hits: 131, avg: ".322", stolenBases: 37, doubles: 31, triples: 3, rbi: 92, runs: 80, ops: "1.057", gamesPlayed: 113 } },
+      { player: { fullName: "Kyle Schwarber" }, team: { name: "Philadelphia Phillies" }, stat: { homeRuns: 35, hits: 118, avg: ".248", stolenBases: 43, doubles: 34, triples: 1, rbi: 97, runs: 91, ops: ".903", gamesPlayed: 120 } },
+      { player: { fullName: "Junior Caminero" }, team: { name: "Tampa Bay Rays" }, stat: { homeRuns: 35, hits: 129, avg: ".279", stolenBases: 39, doubles: 29, triples: 4, rbi: 88, runs: 75, ops: ".923", gamesPlayed: 117 } }
+    ] }] };
+    const pitching = { stats: [{ splits: [
+      { player: { fullName: "Tarik Skubal" }, team: { name: "Detroit Tigers" }, stat: { era: "2.31", whip: "0.94", strikeOuts: 201, wins: 15, losses: 4, saves: 0, gamesStarted: 24, inningsPitched: "156.0" } },
+      { player: { fullName: "Garrett Crochet" }, team: { name: "Boston Red Sox" }, stat: { era: "2.58", whip: "1.01", strikeOuts: 196, wins: 13, losses: 5, saves: 0, gamesStarted: 23, inningsPitched: "149.2" } }
+    ] }] };
+    const war = [
+      { name: "Kyle Schwarber", aliases: ["Kyle Schwarber"], team: "PHI", war: 5.7, defensiveWar: -0.4 },
+      { name: "Junior Caminero", aliases: ["Junior Caminero"], team: "TBR", war: 4.9, defensiveWar: 0.7 },
+      { name: "Yordan Alvarez", aliases: ["Yordan Alvarez"], team: "HOU", war: 5.5, defensiveWar: -0.6 }
+    ];
+    const schedule = { dates: [{ games: [{
+      gamePk: 123,
+      gameDate: "2026-08-13T17:10:00Z",
+      status: { abstractGameState: "Live", detailedState: "In Progress" },
+      linescore: { currentInningOrdinal: "5th", inningState: "Top", outs: 1 },
+      teams: {
+        away: { team: { name: "Pittsburgh Pirates" }, score: 2 },
+        home: { team: { name: "Miami Marlins" }, score: 4 }
+      }
+    }] }] };
+    const boxscore = { teams: {
+      away: { team: { name: "Pittsburgh Pirates" }, players: {
+        ID1: { person: { fullName: "Bryan Reynolds" }, stats: { batting: { hits: 2, runs: 1, rbi: 3, totalBases: 5, homeRuns: 1, stolenBases: 0 } } }
+      } },
+      home: { team: { name: "Miami Marlins" }, players: {
+        ID2: { person: { fullName: "Agustín Ramírez" }, stats: { batting: { hits: 1, runs: 0, rbi: 1, totalBases: 2, homeRuns: 0, stolenBases: 0 } } }
+      } }
+    } };
+    const streaks = [
+      { name: "Houston Astros", aliases: ["Houston Astros", "Houston", "Astros"], maxWinStreak: 9, maxLossStreak: 4 },
+      { name: "Texas Rangers", aliases: ["Texas Rangers", "Texas", "Rangers"], maxWinStreak: 7, maxLossStreak: 6 }
+    ];
+    const teamStats = { stats: [{ splits: [
+      { team: { name: "New York Yankees" }, stat: { homeRuns: 181 } },
+      { team: { name: "Washington Nationals" }, stat: { homeRuns: 176 } }
+    ] }] };
+    let mockMessageCount = 0;
+    globalThis.__kuMessageCount = () => mockMessageCount;
+    globalThis.chrome = { runtime: {
+      lastError: null,
+      sendMessage(message, callback) {
+        mockMessageCount += 1;
+        document.querySelector("#mock-message-count").textContent = String(mockMessageCount);
+        const data = message.type === "KU_FETCH_WAR"
+          ? war
+          : message.type === "KU_FETCH_STREAKS"
+            ? streaks
+            : message.url.includes("/schedule?")
+              ? schedule
+              : message.url.includes("/boxscore")
+                ? boxscore
+                : message.url.includes("group=pitching")
+                  ? pitching
+                  : message.url.includes("standings") ? standings : message.url.includes("teams/stats") ? teamStats : hitting;
+        setTimeout(() => callback({ ok: true, data }), 10);
+      }
+    } };
+  </script>
+  <script src="/src/core.js"></script>
+  <script src="/src/content.js"></script>
+</body>
+</html>
