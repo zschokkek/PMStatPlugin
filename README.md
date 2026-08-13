@@ -8,7 +8,8 @@ price, with richer context available on hover.
 Examples:
 
 - `Houston · 68–52 · — GB · 60%`
-- `Texas · 61–59 · +2.0 WCGB · 45%`
+- `Atlanta · 73–48 · NL East DIV LEADER · 98%`
+- `New York Y · 68–52 · AL East · +8.5 WCGB · 97%`
 - `Pete Crow-Armstrong · 7.5 bWAR · 52%`
 - `Tarik Skubal · 2.31 ERA · 45%`
 - `Bryan Reynolds: 2+ · 5 TB · 44%`
@@ -19,8 +20,11 @@ Examples:
 ### Season races and futures
 
 - Division winners: W–L plus division games back (`GB`).
-- Playoff qualifiers/wild card: W–L plus wild-card games back (`WCGB`). MLB's
-  positive values are preserved for teams currently inside the cutoff.
+- Playoff qualifiers/wild card: W–L plus a specific division and race type.
+  Division leaders read `NL East DIV LEADER`; other teams show
+  `AL East · +8.5 WCGB`.
+  The division name is a direct link to that season's exact Kalshi
+  division-winner market, and MLB's positive WCGB values are preserved.
 - World Series, AL/NL champion, best-record, and worst-record markets: current
   W–L beside each team.
 - Championship Series matchup pairs: both teams' records in one compact value.
@@ -56,7 +60,12 @@ single metric.
 
 ### Games and same-game props
 
-- Main game markets show each team's run total once the game is live or final.
+- Before first pitch, main game markets show each team's record and race
+  context:
+  a linked specific division plus either `DIV LEADER` or both division GB and
+  wild-card GB, such as `AL Central · 2.0 DIV GB · +1.0 WCGB`.
+- Once a main game is live or final, the inline value switches to each team's
+  run total; hover context retains its record and division position.
 - Player total bases, hits, home runs, runs, RBI, stolen bases, H+R+RBI, and
   pitcher-strikeout props show the player's current box-score value once play
   begins.
@@ -88,8 +97,9 @@ cause repeated classification work.
 ## Interaction and presentation
 
 - Inline values use a small green monospace treatment with no nested cards.
-- The stat itself never captures clicks, so Kalshi's trading controls work
-  normally.
+- Stats do not capture clicks, so Kalshi's trading controls work normally. The
+  one deliberate interaction is the underlined division name in playoff rows;
+  it opens that team's exact division-winner market.
 - Hovering the stat exposes its definition, supporting context, and source.
 - Player/team sublabels are left untouched; only exact normalized names and
   known team aliases are enhanced.
@@ -140,6 +150,23 @@ before refreshing Kalshi.
 ```sh
 node --test tests/*.test.js
 ```
+
+## Code quality
+
+The JavaScript follows the Google JavaScript Style Guide where it is
+compatible with Manifest V3 classic content scripts. Run the complete local
+release gate with [Deno](https://deno.com/):
+
+```sh
+deno task check
+```
+
+The extension remains zero-build; Deno is only a development-time quality
+tool and is not included in the extension package.
+
+This verifies 80-column formatting, single-quoted JavaScript, semicolons,
+recommended lint rules, strict equality, identifier casing, and the Node test
+suite. Run `deno task format` to apply the repository's formatting rules.
 
 `demo/index.html` is a deterministic DOM harness with mocked MLB responses for
 division/WCGB, leaders, awards, WAR/dWAR, game scores, props, streaks, and

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Underlying for Kalshi",
-  "version": "0.3.0",
+  "version": "0.3.3",
   "description": "Adds compact live MLB scores, records, race context, and player stats inline on Kalshi.",
   "permissions": [],
   "host_permissions": [

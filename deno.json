@@ -1,0 +1,33 @@
+{
+  "fmt": {
+    "include": [
+      "src/**/*.js",
+      "tests/**/*.js",
+      "deno.json",
+      "manifest.json"
+    ],
+    "indentWidth": 2,
+    "lineWidth": 80,
+    "proseWrap": "preserve",
+    "semiColons": true,
+    "singleQuote": true,
+    "useTabs": false
+  },
+  "lint": {
+    "include": ["src/**/*.js", "tests/**/*.js"],
+    "rules": {
+      "tags": ["recommended"],
+      "include": [
+        "ban-untagged-todo",
+        "camelcase",
+        "eqeqeq",
+        "no-throw-literal"
+      ]
+    }
+  },
+  "tasks": {
+    "check": "deno fmt --check && deno lint && node --test tests/*.test.js",
+    "format": "deno fmt",
+    "test": "node --test tests/*.test.js"
+  }
+}

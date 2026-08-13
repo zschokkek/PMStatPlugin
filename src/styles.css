@@ -23,6 +23,27 @@
   margin-right: 6px;
 }
 
+.ku-inline-stat .ku-division-link {
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.ku-inline-stat .ku-division-link:hover,
+.ku-inline-stat .ku-division-link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.ku-inline-stat .ku-division-link:focus-visible {
+  border-radius: 2px;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+
 .ku-inline-slot {
   align-items: center !important;
   display: flex !important;
